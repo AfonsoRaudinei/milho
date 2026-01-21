@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrição de Milho sob Estresse | AgroAdvance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, #F5F5F7 0%, #E5E5E7 100%);
+            color: #1D1D1F;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #1D1D1F;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 0.85em;
+            color: #86868B;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        .intro-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 
+                0 1px 3px rgba(0, 0, 0, 0.08),
+                0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .intro-card h2 {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #1D1D1F;
+            margin-bottom: 12px;
+        }
+
+        .intro-card p {
+            font-size: 0.9em;
+            color: #1D1D1F;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 0.75em;
+            font-weight: 500;
+            color: #86868B;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 24px 0 12px 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+            box-shadow: 
+                0 1px 3px rgba(0, 0, 0, 0.08),
+                0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-1px);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.12),
+                0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 1em;
+            font-weight: 600;
+            color: #1D1D1F;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+        }
+
+        .expand-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: #E5E5E7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            color: #86868B;
+            transition: all 0.2s;
+        }
+
+        .card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .card.expanded .card-content {
+            max-height: 2000px;
+        }
+
+        .card-content p {
+            font-size: 0.9em;
+            color: #1D1D1F;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            background: #FFF3CD;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .nutrient-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .nutrient-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 
+                0 1px 3px rgba(0, 0, 0, 0.08),
+                0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .nutrient-card h3 {
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #1D1D1F;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nutrient-symbol {
+            display: inline-block;
+            background: linear-gradient(135deg, #007AFF 0%, #0051D5 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .nutrient-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .nutrient-card li {
+            font-size: 0.85em;
+            color: #1D1D1F;
+            padding: 6px 0;
+            border-bottom: 1px solid #E5E5E7;
+        }
+
+        .nutrient-card li:last-child {
+            border-bottom: none;
+        }
+
+        .nutrient-card li::before {
+            content: "✓";
+            color: #34C759;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .stress-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .stress-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 
+                0 1px 3px rgba(0, 0, 0, 0.08),
+                0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .stress-icon {
+            font-size: 2em;
+            margin-bottom: 8px;
+        }
+
+        .stress-card h3 {
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #1D1D1F;
+            margin-bottom: 4px;
+        }
+
+        .stress-card p {
+            font-size: 0.8em;
+            color: #86868B;
+        }
+
+        .calculator {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 16px;
+            box-shadow: 
+                0 1px 3px rgba(0, 0, 0, 0.08),
+                0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .calculator h3 {
+            font-size: 1em;
+            font-weight: 600;
+            color: #1D1D1F;
+            margin-bottom: 16px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85em;
+            font-weight: 500;
+            color: #86868B;
+            margin-bottom: 6px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #D1D1D6;
+            border-radius: 8px;
+            background: white;
+            font-size: 0.9em;
+            font-family: inherit;
+            transition: all 0.2s;
+            max-width: 200px;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #007AFF;
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+        }
+
+        .calc-button {
+            background: linear-gradient(135deg, #007AFF 0%, #0051D5 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .calc-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0, 122, 255, 0.4);
+        }
+
+        .calc-button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 16px;
+            padding: 16px;
+            background: #E8F5E9;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result h4 {
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #2E7D32;
+            margin-bottom: 8px;
+        }
+
+        .result p {
+            font-size: 0.9em;
+            color: #1D1D1F;
+            margin-bottom: 6px;
+        }
+
+        .phases {
+            display: grid;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .phase-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 
+                0 1px 3px rgba(0, 0, 0, 0.08),
+                0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .phase-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #007AFF 0%, #0051D5 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .phase-info h4 {
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #1D1D1F;
+        }
+
+        .phase-info p {
+            font-size: 0.8em;
+            color: #86868B;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: #E5E5E7;
+            color: #86868B;
+            font-size: 0.85em;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #007AFF 0%, #0051D5 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .info-box {
+            background: #E3F2FD;
+            border-left: 4px solid #007AFF;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .info-box p {
+            font-size: 0.85em;
+            color: #1D1D1F;
+            margin: 0;
+        }
+
+        .warning-box {
+            background: #FFEBEE;
+            border-left: 4px solid #FF3B30;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .warning-box p {
+            font-size: 0.85em;
+            color: #1D1D1F;
+            margin: 0;
+        }
+
+        .success-box {
+            background: #E8F5E9;
+            border-left: 4px solid #34C759;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .success-box p {
+            font-size: 0.85em;
+            color: #1D1D1F;
+            margin: 0;
+        }
+
+        .floating-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #007AFF 0%, #0051D5 100%);
+            color: white;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 122, 255, 0.4);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 122, 255, 0.5);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .modal-header h3 {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #1D1D1F;
+        }
+
+        .close-button {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #E5E5E7;
+            border: none;
+            font-size: 1.2em;
+            color: #86868B;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .close-button:hover {
+            background: #D1D1D6;
+        }
+
+        @media (max-width: 768px) {
+            .nutrient-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stress-types {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-button {
+                bottom: 20px;
+                right: 20px;
+                width: 56px;
+                height: 56px;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #E5E5E7;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #007AFF 0%, #0051D5 100%);
+            transition: width 0.3s ease;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .badge-primary {
+            background: #E3F2FD;
+            color: #007AFF;
+        }
+
+        .badge-success {
+            background: #E8F5E9;
+            color: #34C759;
+        }
+
+        .badge-warning {
+            background: #FFF3CD;
+            color: #FF9500;
+        }
+
+        .badge-danger {
+            background: #FFEBEE;
+            color: #FF3B30;
+        }
+
+        .divider {
+            height: 1px;
+            background: #E5E5E7;
+            margin: 16px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌽 Nutrição de Milho sob Estresse</h1>
+        <p>Manejo nutricional para maximizar produtividade</p>
+    </div>
+
+    <div class="container">
+        <!-- Introdução -->
+        <div class="intro-card">
+            <h2>📚 Compreendendo o Estresse em Plantas</h2>
+            <p>Plantas estressadas reduzem sua capacidade produtiva. Com mudanças climáticas cada vez mais intensas, entender a fisiologia do estresse e o papel da nutrição mineral é fundamental para manter a produção de alimentos.</p>
+            <div class="info-box">
+                <p><strong>Importante:</strong> A nutrição adequada pode ser a diferença entre perder ou salvar uma lavoura sob condições adversas.</p>
+            </div>
+        </div>
+
+        <!-- Tipos de Estresse -->
+        <div class="section-title">Principais Estresses Abióticos</div>
+        <div class="stress-types">
+            <div class="stress-card">
+                <div class="stress-icon">☀️</div>
+                <h3>Seca</h3>
+                <p>Déficit hídrico severo</p>
+            </div>
+            <div class="stress-card">
+                <div class="stress-icon">🧂</div>
+                <h3>Salinidade</h3>
+                <p>Excesso de sais no solo</p>
+            </div>
+            <div class="stress-card">
+                <div class="stress-icon">🌡️</div>
+                <h3>Temperatura</h3>
+                <p>Calor ou frio extremo</p>
+            </div>
+            <div class="stress-card">
+                <div class="stress-icon">💡</div>
+                <h3>Luminosidade</h3>
+                <p>Excesso de radiação</p>
+            </div>
+            <div class="stress-card">
+                <div class="stress-icon">⚗️</div>
+                <h3>Toxidez</h3>
+                <p>Metais pesados</p>
+            </div>
+        </div>
+
+        <!-- Fases do Estresse -->
+        <div class="section-title">As 4 Fases da Resposta ao Estresse</div>
+        <div class="card" onclick="toggleCard(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-icon" style="background: #E3F2FD; color: #007AFF;">📊</div>
+                    Entenda como a planta reage
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="card-content">
+                <div class="phases">
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div class="phase-number">1</div>
+                            <div class="phase-info">
+                                <h4>Fase de Alarme</h4>
+                                <p>Início do estresse</p>
+                            </div>
+                        </div>
+                        <p>A planta detecta o estresse e suas funções fisiológicas começam a declinar. Tolerância ao estresse é ativada.</p>
+                    </div>
+
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div class="phase-number">2</div>
+                            <div class="phase-info">
+                                <h4>Fase de Resistência</h4>
+                                <p>Adaptação ativa</p>
+                            </div>
+                        </div>
+                        <p>A planta ativa processos de adaptação e reparo metabólico, alcançando resistência máxima ao estressor.</p>
+                    </div>
+
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div class="phase-number">3</div>
+                            <div class="phase-info">
+                                <h4>Fase de Exaustão</h4>
+                                <p>Sobrecarga do sistema</p>
+                            </div>
+                        </div>
+                        <p>Se o estresse persiste, a capacidade de adaptação é sobrecarregada, reduzindo rendimento e agravando danos.</p>
+                        <div class="warning-box">
+                            <p>⚠️ Nesta fase, intervenção nutricional é crítica!</p>
+                        </div>
+                    </div>
+
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div class="phase-number">4</div>
+                            <div class="phase-info">
+                                <h4>Fase de Regeneração</h4>
+                                <p>Recuperação</p>
+                            </div>
+                        </div>
+                        <p>Quando o estresse cessa, a planta pode recuperar total ou parcialmente suas funções metabólicas.</p>
+                        <div class="success-box">
+                            <p>✓ Nutrição adequada acelera a recuperação</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estresse Oxidativo -->
+        <div class="section-title">Combate ao Estresse Oxidativo</div>
+        <div class="card" onclick="toggleCard(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-icon" style="background: #FFEBEE; color: #FF3B30;">⚡</div>
+                    O que é Estresse Oxidativo?
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="card-content">
+                <p>Quando plantas sofrem estresse intenso, produzem <span class="highlight">Espécies Reativas de Oxigênio (EROs)</span> em excesso, danificando membranas celulares, proteínas e DNA.</p>
+                
+                <div class="info-box">
+                    <p><strong>Principais EROs:</strong> O₂⁻ (superóxido), H₂O₂ (peróxido de hidrogênio), OH⁻ (radical hidroxil), ¹O₂ (oxigênio singleto)</p>
+                </div>
+
+                <p>As plantas combatem EROs através de:</p>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li style="margin-bottom: 6px;"><strong>Enzimas antioxidantes:</strong> SOD, CAT, GPX, APX</li>
+                    <li style="margin-bottom: 6px;"><strong>Antioxidantes não-enzimáticos:</strong> Tocoferóis, carotenóides, ascorbato, glutationa</li>
+                </ul>
+
+                <div class="success-box">
+                    <p>💡 <strong>Solução:</strong> A nutrição mineral adequada ativa esses sistemas de defesa!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Macronutrientes -->
+        <div class="section-title">Macronutrientes Essenciais</div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab(event, 'macro-n')">Nitrogênio</button>
+            <button class="tab" onclick="switchTab(event, 'macro-p')">Fósforo</button>
+            <button class="tab" onclick="switchTab(event, 'macro-k')">Potássio</button>
+            <button class="tab" onclick="switchTab(event, 'macro-ca')">Cálcio</button>
+            <button class="tab" onclick="switchTab(event, 'macro-mg')">Magnésio</button>
+            <button class="tab" onclick="switchTab(event, 'macro-s')">Enxofre</button>
+        </div>
+
+        <div id="macro-n" class="tab-content active">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">N</span> Nitrogênio</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Componente de proteínas e aminoácidos</li>
+                    <li>Presente em ácidos nucleicos (DNA/RNA)</li>
+                    <li>Essencial para clorofila e fotossíntese</li>
+                    <li>Regula abertura estomática</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> Suplementação com N ativa prolina, glicina betaína e proteínas que aumentam absorção de água, integridade de membrana e assimilação de CO₂.</p>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Atenção:</strong> NO₃⁻ e NH₄⁺ têm efeitos antagônicos com Cl⁻ e Na⁺, auxiliando no ajuste osmótico.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="macro-p" class="tab-content">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">P</span> Fósforo</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Componente do ATP (energia celular)</li>
+                    <li>Essencial para síntese de DNA e RNA</li>
+                    <li>Ativa enzimas e metabolismo de carboidratos</li>
+                    <li>Fundamental para divisão celular</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> P permite que plantas desenvolvam respostas adaptativas eficientes, preservando recursos energéticos. Evita sobrecarga de processos fotossintéticos e reduz produção de EROs.</p>
+                </div>
+                <div class="info-box">
+                    <p><strong>Mecanismos:</strong> Plantas ajustam transporte, armazenamento e realocação de fosfato (Pi) para manter metabolismo em condições adversas.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="macro-k" class="tab-content">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">K</span> Potássio</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Regula abertura/fechamento estomático</li>
+                    <li>Ativa mais de 50 enzimas</li>
+                    <li>Transporte de fotossintatos no floema</li>
+                    <li>Fundamental para ajuste osmótico</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> Plantas suplementadas com K desenvolvem paredes celulares mais fortes, melhor defesa contra patógenos e reparo de danos morfológicos.</p>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Deficiência:</strong> Reduz atividade de aquaporinas, prejudica condutância hidráulica da raiz e gera excesso de elétrons, estimulando EROs.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="macro-ca" class="tab-content">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">Ca</span> Cálcio</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Rigidez estrutural de paredes celulares</li>
+                    <li>Estabilidade de membranas</li>
+                    <li>Movimento estomático</li>
+                    <li>Sinalização celular (Ca²⁺)</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> Ca²⁺ atua como mensageiro secundário, ativando CaM (calmodulina) que modula o metabolismo vegetal em resposta a estresses térmicos e hídricos.</p>
+                </div>
+                <div class="info-box">
+                    <p><strong>Indicador de estresse:</strong> Lesões nas folhas causadas por toxidez mineral apresentam altas concentrações de Ca, detectáveis por µXRF.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="macro-mg" class="tab-content">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">Mg</span> Magnésio</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Átomo central da molécula de clorofila</li>
+                    <li>Ativa enzimas (RNA polimerases, ATPases)</li>
+                    <li>Transporte de fotoassimilados</li>
+                    <li>Crescimento radicular</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> Suplementação adequada de Mg melhora translocação de carboidratos, aumenta exportação do floema e reduz geração de ROS e dano foto-oxidativo ao cloroplasto.</p>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Deficiência:</strong> Causa desbalanço na partição de fotoassimilados, acúmulo de açúcares e amido, diminuindo fixação de CO₂ via Rubisco e gerando EROs.</p>
+                </div>
+                <div class="info-box">
+                    <p><strong>Relação com outros nutrientes:</strong> Mg²⁺ e Al³⁺ têm semelhanças químicas, conferindo resistência ao estresse por alumínio.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="macro-s" class="tab-content">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">S</span> Enxofre</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Componente de vitaminas e enzimas</li>
+                    <li>Presente em cisteína (aminoácido)</li>
+                    <li>Influencia fotossíntese e assimilação de N</li>
+                    <li>Desintoxicação celular</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> Cisteína agregada pela ATP-sulfurilase confere resistência aos estresses abióticos por alto poder redox, envolvida na síntese de glutationa (GSH), fitoquelatinas (PCs) e metalotioneínas (MTs).</p>
+                </div>
+                <div class="info-box">
+                    <p><strong>Antioxidantes derivados de S:</strong> GSH, PCs e MTs combatem EROs e mantém equilíbrio redox durante degradação de H₂O₂ sob estresse.</p>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Relação S-Se:</strong> Selênio (Se) utiliza transportadores de S nas plantas. Se é um nutriente benéfico que utiliza ATP-sulfurilase para formar aminoácidos cruciais para a saúde humana (Selenometionina e Selenocisteína).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Micronutrientes -->
+        <div class="section-title">Micronutrientes Estratégicos</div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab(event, 'micro-fe')">Ferro</button>
+            <button class="tab" onclick="switchTab(event, 'micro-mn')">Manganês</button>
+            <button class="tab" onclick="switchTab(event, 'micro-zn')">Zinco</button>
+            <button class="tab" onclick="switchTab(event, 'micro-cu')">Cobre</button>
+            <button class="tab" onclick="switchTab(event, 'micro-b')">Boro</button>
+            <button class="tab" onclick="switchTab(event, 'micro-mo')">Molibdênio</button>
+            <button class="tab" onclick="switchTab(event, 'micro-ni')">Níquel</button>
+        </div>
+
+        <div id="micro-fe" class="tab-content active">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">Fe</span> Ferro</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Cofator de enzimas antioxidantes (SOD, CAT, APX)</li>
+                    <li>Componente da cadeia de transporte de elétrons</li>
+                    <li>Essencial para síntese de clorofila</li>
+                    <li>Respiração e fotossíntese</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> Fertilização com Fe aumenta em <strong>80% a atividade da SOD</strong> e <strong>96% a atividade da CAT</strong>, amplificando o sistema de defesa contra estresse oxidativo.</p>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Deficiência:</strong> Causa desequilíbrio redox celular, pois Fe é constituinte da cadeia de transporte de elétrons na mitocôndria e cloroplastos.</p>
+                </div>
+                <div class="info-box">
+                    <p><strong>Excesso:</strong> Pode aumentar H₂O₂, que está envolvido na regulação de ferritinas (proteínas que armazenam Fe e protegem o sistema vegetal contra estresse oxidativo).</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="micro-mn" class="tab-content">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">Mn</span> Manganês</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Modulador de fotossíntese e metabolismo antioxidante</li>
+                    <li>Cofator da MnSOD (Superóxido Dismutase)</li>
+                    <li>Estrutura de proteínas e enzimas de fosforilação</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> Aplicação de Mn aumenta atividade de SOD, CAT, APX e GR, além de minimizar concentrações de H₂O₂ nas células vegetais.</p>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Excesso:</strong> Causa degradação da membrana lipídica e outros compostos orgânicos, prejudicando metabolismo celular e levando à senescência das plantas.</p>
+                </div>
+                <div class="info-box">
+                    <p><strong>Enzimas dependentes de Mn:</strong> Sulfito oxidase (SO), amidoxima redutase mitocondrial (mARC), xantina desidrogenase (XDH), nitrato redutase (NR) e aldeído oxidase (AO).</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="micro-zn" class="tab-content">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">Zn</span> Zinco</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Metabolismo de carboidratos, lipídios e ácidos nucleicos</li>
+                    <li>Desenvolvimento de cloroplastos</li>
+                    <li>Ativador de RNA polimerase, álcool desidrogenase, anidrase carbônica</li>
+                    <li>Cofator da ZnSOD (forma de Superóxido Dismutase)</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> Suplementação de Zn aumenta atividade de SOD, CAT, APX e GR, demonstrando que as enzimas são estimuladas a reduzir EROs produzidas pelo estresse oxidativo.</p>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Deficiência:</strong> Causa danos no metabolismo vegetal, prejudicando principalmente a fotossíntese por não-ativação da anidrase carbônica. Processo pode ocasionar altas concentrações de CO₂ nos cloroplastos, sobrecarregando a Rubisco e produzindo EROs.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="micro-cu" class="tab-content">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">Cu</span> Cobre</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Cofator em proteínas de transferência de elétrons</li>
+                    <li>Empilhamento de tilacóides</li>
+                    <li>Assimilação de nitrogênio</li>
+                    <li>Presente na Cu/ZnSOD (dismuta O₂⁻)</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> Doses moderadas de Cu aumentam enzimas antioxidantes (SOD e CAT). Altas concentrações causaram desequilíbrio nutricional e estresse fisiológico, aumentando formação de EROs.</p>
+                </div>
+                <div class="info-box">
+                    <p><strong>Proteínas relacionadas:</strong> Plastocianina, Citocromo c oxidase, laccase, amina oxidase e polifenoloxidase estão relacionados com estruturação de membranas e expansão celular.</p>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Deficiência:</strong> Baixas concentrações de Cu provocam ruptura de sistemas fundamentais para homeostase fisiológica e morfológica das células vegetais.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="micro-b" class="tab-content">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">B</span> Boro</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Lignificação de paredes vegetais</li>
+                    <li>Divisão celular e respiração</li>
+                    <li>Metabolismo de RNA e carboidratos</li>
+                    <li>Processo de fotossíntese</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> Suplementação com boro aumenta antioxidantes enzimáticos (SOD, CAT, APX) e prolina.</p>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Falta de B:</strong> Aumenta metabólitos secundários como fenilalanina amônialiase (PAL) e polifenoloxidase (PPO). PAL age como intermediário na biossíntese de compostos fenólicos, transformando L-fenilalanina em ácido trans-cinâmico.</p>
+                </div>
+                <div class="info-box">
+                    <p><strong>Excesso de B:</strong> Prejudica crescimento, divisão celular, fotossíntese e conteúdo de clorofila, causando danos aos processos bioquímicos do metabolismo vegetal.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="micro-mo" class="tab-content">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">Mo</span> Molibdênio</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Crescimento de raiz</li>
+                    <li>Biossíntese de clorofila</li>
+                    <li>Eficiência no uso da água e fotossíntese</li>
+                    <li>Integridade de membranas</li>
+                    <li>Assimilação de N e biossíntese de hormônios endógenos</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> Suplementação ideal de Mo contribui para metabolismo antioxidante, aumentando atividade de SOD, CAT, APX e GR, além do conteúdo de antioxidantes não enzimáticos (ácido ascórbico, glutationa, carotenoides).</p>
+                </div>
+                <div class="info-box">
+                    <p><strong>Enzimas chave:</strong> Sulfito oxidase (SO) - transforma sulfito (tóxico) em sulfato, impedindo danos oxidativos. Xantina desidrogenase (XDH) - atua na degradação de purinas, podendo causar produção de EROs. Aldeído oxidase (AO) - síntese de ácido abscísico (ABA), glucosinolatos e auxina, auxiliando no crescimento, desenvolvimento e proteção. Nitrato redutase (NR) - chave da assimilação de N, atua no transporte de elétrons e outros componentes da fotossíntese.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="micro-ni" class="tab-content">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">Ni</span> Níquel</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Sítio ativo de uréase e nitrogenase</li>
+                    <li>Beneficia plantas com fixação biológica de N (FBN)</li>
+                    <li>Forma enzima antioxidante (NiSOD)</li>
+                    <li>Ativa isoforma reativa metilglioxal (via de tolerância a estresses)</li>
+                </ul>
+                <div class="warning-box">
+                    <p><strong>Toxicidade:</strong> Causa danos oxidativos nas células devido à superprodução de peróxido de hidrogênio.</p>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Deficiência:</strong> Pode afetar negativamente o desenvolvimento vegetal, provocando sintomas de crescimento retardado, senescência, metabolismo reduzido de N e absorção reduzida de Fe.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Elementos Benéficos -->
+        <div class="section-title">Elementos Benéficos</div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab(event, 'ben-si')">Silício</button>
+            <button class="tab" onclick="switchTab(event, 'ben-co')">Cobalto</button>
+            <button class="tab" onclick="switchTab(event, 'ben-se')">Selênio</button>
+        </div>
+
+        <div id="ben-si" class="tab-content active">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">Si</span> Silício</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Estimula crescimento e desenvolvimento</li>
+                    <li>Otimiza atividades enzimáticas</li>
+                    <li>Reduz EROs em resposta a enzimas antioxidantes e prolina</li>
+                    <li>Desintoxicação de boro, contribuindo para balanço osmótico</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> Aplicação de Si em cana-de-açúcar reduziu EROs sob estresse hídrico. Além de estar associado a seca, salinidade, metais pesados, temperatura e luminosidade, também apresenta relevância na desintoxicação de outros nutrientes como B.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="ben-co" class="tab-content">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">Co</span> Cobalto</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Formação de cobalamina (vitamina B12)</li>
+                    <li>Atividade de enzimas envolvidas na fixação de N</li>
+                    <li>Retardo da senescência foliar</li>
+                    <li>Inibição da biossíntese de etileno</li>
+                    <li>Aumento da resistência aos estresses abióticos</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> Suplementação em doses ideais de Co é uma ferramenta para ativar sistemas de defesas das células vegetais.</p>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Excesso de Co:</strong> Pode prejudicar diretamente a fotossíntese, inibindo o fotossistema II, e consequentemente prejudicando a reação de fotólise da água.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="ben-se" class="tab-content">
+            <div class="nutrient-card">
+                <h3><span class="nutrient-symbol">Se</span> Selênio</h3>
+                <div class="divider"></div>
+                <p><strong>Funções principais:</strong></p>
+                <ul>
+                    <li>Aumenta produtividade e concentração de açúcares</li>
+                    <li>Aumenta aminoácidos, compostos nitrogenados e metabólitos secundários</li>
+                    <li>Beneficia desenvolvimento vegetal</li>
+                    <li>Inibe danos causados por secas, salinidade, metais pesados e temperaturas extremas</li>
+                </ul>
+                <div class="success-box">
+                    <p><strong>Combate ao estresse:</strong> Selenoproteínas formadas pelo Se agem como antioxidantes poderosos no metabolismo através da via da glutationa peroxidase (GSH), fornecendo atividade aumentada para compostos enzimáticos (SOD, CAT e APX) e não enzimáticos (ácido ascórbico, flavonóides e tocoferóis) que reagem de forma reativa ao sistema de eliminação de espécies de oxigênio (ROS) e desintoxicação celular.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculadora de Recomendação -->
+        <div class="section-title">Ferramentas Práticas</div>
+        <div class="calculator">
+            <h3>🧮 Calculadora de Nutrientes - Milho</h3>
+            <p style="font-size: 0.85em; color: #86868B; margin-bottom: 16px;">Estime necessidades nutricionais básicas para sua lavoura</p>
+            
+            <div class="input-group">
+                <label>Área (hectares)</label>
+                <input type="number" id="area" placeholder="Ex: 50" min="1" max="9999999">
+            </div>
+
+            <div class="input-group">
+                <label>Meta de produtividade (sc/ha)</label>
+                <input type="number" id="produtividade" placeholder="Ex: 100" min="1" max="9999999">
+            </div>
+
+            <div class="input-group">
+                <label>Condição de estresse esperada</label>
+                <select id="estresse">
+                    <option value="baixo">Baixo (condições normais)</option>
+                    <option value="medio">Médio (seca moderada)</option>
+                    <option value="alto">Alto (seca severa ou salinidade)</option>
+                </select>
+            </div>
+
+            <button class="calc-button" onclick="calcularNutrientes()">Calcular Recomendação</button>
+
+            <div class="result" id="resultado">
+                <h4>📊 Recomendação Estimada</h4>
+                <p><strong>Área total:</strong> <span id="res-area"></span> hectares</p>
+                <p><strong>Meta de produção:</strong> <span id="res-producao"></span> sacas</p>
+                <div class="divider"></div>
+                <p><strong>N (Nitrogênio):</strong> <span id="res-n"></span> kg/ha</p>
+                <p><strong>P₂O₅ (Fósforo):</strong> <span id="res-p"></span> kg/ha</p>
+                <p><strong>K₂O (Potássio):</strong> <span id="res-k"></span> kg/ha</p>
+                <div class="divider"></div>
+                <p style="font-size: 0.8em; color: #86868B; margin-top: 12px;">
+                    ⚠️ Esta é uma estimativa simplificada. Sempre realize análise de solo e consulte um engenheiro agrônomo para recomendação precisa.
+                </p>
+            </div>
+        </div>
+
+        <!-- Guia Rápido de Sintomas -->
+        <div class="card" onclick="toggleCard(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-icon" style="background: #FFF3CD; color: #FF9500;">🔍</div>
+                    Identificação Rápida de Deficiências
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="card-content">
+                <div class="nutrient-grid">
+                    <div style="background: #FFEBEE; padding: 12px; border-radius: 8px;">
+                        <h4 style="font-size: 0.9em; font-weight: 600; margin-bottom: 8px;">Nitrogênio (N)</h4>
+                        <p style="font-size: 0.85em;">Amarelecimento de folhas velhas (clorose), começando das pontas. Plantas com crescimento reduzido.</p>
+                    </div>
+                    <div style="background: #E3F2FD; padding: 12px; border-radius: 8px;">
+                        <h4 style="font-size: 0.9em; font-weight: 600; margin-bottom: 8px;">Fósforo (P)</h4>
+                        <p style="font-size: 0.85em;">Folhas com coloração arroxeada ou avermelhada. Sistema radicular pouco desenvolvido.</p>
+                    </div>
+                    <div style="background: #FFF3CD; padding: 12px; border-radius: 8px;">
+                        <h4 style="font-size: 0.9em; font-weight: 600; margin-bottom: 8px;">Potássio (K)</h4>
+                        <p style="font-size: 0.85em;">Necrose (queima) nas bordas e pontas de folhas velhas. Colmos fracos e acamamento.</p>
+                    </div>
+                    <div style="background: #E8F5E9; padding: 12px; border-radius: 8px;">
+                        <h4 style="font-size: 0.9em; font-weight: 600; margin-bottom: 8px;">Magnésio (Mg)</h4>
+                        <p style="font-size: 0.85em;">Clorose internerval em folhas velhas (nervuras permanecem verdes).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recomendações Práticas -->
+        <div class="card" onclick="toggleCard(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-icon" style="background: #E8F5E9; color: #34C759;">✅</div>
+                    Recomendações Práticas para o Campo
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="card-content">
+                <h4 style="font-weight: 600; margin-bottom: 12px;">Manejo preventivo do estresse</h4>
+                
+                <div class="success-box">
+                    <p><strong>1. Análise de solo regular</strong> - Realize pelo menos 1x ao ano para conhecer o status nutricional</p>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>2. Adubação de base equilibrada</strong> - Garanta NPK adequado desde o plantio</p>
+                </div>
+
+                <div class="success-box">
+                    <p><strong>3. Adubação de cobertura estratégica</strong> - Aplique N em V4-V6 e V8-V10 conforme desenvolvimento</p>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>4. Micronutrientes via foliar</strong> - Em condições de estresse, aplicações foliares de Zn, Mn, Fe são mais eficientes</p>
+                </div>
+
+                <div class="success-box">
+                    <p><strong>5. Elementos benéficos</strong> - Considere aplicação de Si e Se em áreas com histórico de estresse hídrico</p>
+                </div>
+
+                <div class="warning-box">
+                    <p><strong>6. Monitoramento constante</strong> - Observe sintomas visuais e realize análises foliares em estádios críticos (V6, VT, R1)</p>
+                </div>
+
+                <h4 style="font-weight: 600; margin: 16px 0 12px 0;">Épocas críticas para o milho</h4>
+                <ul style="margin-left: 20px;">
+                    <li style="margin-bottom: 6px;"><strong>V4-V6:</strong> Definição do número de fileiras por espiga</li>
+                    <li style="margin-bottom: 6px;"><strong>V8-V12:</strong> Definição do número de grãos por fileira</li>
+                    <li style="margin-bottom: 6px;"><strong>VT-R1:</strong> Florescimento (período mais crítico para estresse hídrico)</li>
+                    <li style="margin-bottom: 6px;"><strong>R1-R3:</strong> Enchimento de grãos (máxima demanda nutricional)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Pesquisas e Referências -->
+        <div class="card" onclick="toggleCard(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-icon" style="background: #E3F2FD; color: #007AFF;">📖</div>
+                    Base Científica e Pesquisas
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="card-content">
+                <p style="margin-bottom: 12px;">Este conteúdo é baseado em pesquisas científicas recentes sobre fisiologia do estresse em plantas:</p>
+                
+                <div class="info-box">
+                    <p><strong>Lanza et al. (2021)</strong> - Roles of selenium in mineral plant nutrition: ROS scavenging responses against abiotic stresses</p>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>Tavanti et al. (2021)</strong> - Micronutrient fertilization enhances ROS scavenging system for alleviation of abiotic stresses in plants</p>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>Marschner (2011)</strong> - Marschner's Mineral Nutrition of Higher Plants: Third Edition</p>
+                </div>
+
+                <p style="font-size: 0.85em; color: #86868B; margin-top: 12px;">
+                    Conteúdo desenvolvido por Maria Gabriela Dantas Bereta Lanza, Eng. de Biossistemas (FCE/Unesp), Mestranda em Agronomia (FCAV/Unesp), Integrante do GEFA/UNESP.
+                </p>
+            </div>
+        </div>
+
+        <!-- Sobre o Curso -->
+        <div class="intro-card" style="margin-top: 24px; background: linear-gradient(135deg, #007AFF 0%, #0051D5 100%); color: white;">
+            <h2 style="color: white;">📚 Aprofunde seus conhecimentos</h2>
+            <p style="color: rgba(255,255,255,0.9);">Quer dominar completamente a fisiologia e manejo de lavouras sob estresse? Conheça o curso <strong>Fisiologia e Manejo de Lavouras sob Estresse</strong> da AgroAdvance.</p>
+            <div style="margin-top: 16px; padding: 12px; background: rgba(255,255,255,0.15); border-radius: 8px;">
+                <p style="font-size: 0.85em; color: rgba(255,255,255,0.95); margin-bottom: 6px;"><strong>5 módulos ao vivo</strong> com especialistas renomados</p>
+                <p style="font-size: 0.85em; color: rgba(255,255,255,0.95); margin-bottom: 6px;"><strong>Certificado</strong> de participação</p>
+                <p style="font-size: 0.85em; color: rgba(255,255,255,0.95);"><strong>Aplicação prática</strong> no campo</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão Flutuante -->
+    <button class="floating-button" onclick="openModal()" title="Informações do Curso">
+        🎓
+    </button>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Sobre o Curso AgroAdvance</h3>
+                <button class="close-button" onclick="closeModal()">×</button>
+            </div>
+            
+            <h4 style="font-size: 1em; font-weight: 600; margin: 16px 0 8px 0;">Fisiologia e Manejo de Lavouras sob Estresse</h4>
+            
+            <p style="font-size: 0.9em; margin-bottom: 12px;">Curso completo com 5 módulos ao vivo ministrados por renomados professores e especialistas do Brasil.</p>
+
+            <div class="divider"></div>
+
+            <h4 style="font-size: 0.95em; font-weight: 600; margin: 12px 0 8px 0;">Módulos:</h4>
+            <ul style="margin-left: 20px; font-size: 0.85em;">
+                <li style="margin-bottom: 6px;">Módulo 1: Como o estresse afeta o crescimento da planta</li>
+                <li style="margin-bottom: 6px;">Módulo 2: O papel da nutrição de plantas na mitigação do estresse</li>
+                <li style="margin-bottom: 6px;">Módulo 3: Como maximizar a capacidade produtiva em ambientes com estresse hídrico</li>
+                <li style="margin-bottom: 6px;">Módulo 4: Como as plantas interagem com o ambiente</li>
+                <li style="margin-bottom: 6px;">Módulo 5: Manejo do solo para amenizar o estresse hídrico</li>
+            </ul>
+
+            <div class="success-box" style="margin-top: 16px;">
+                <p><strong>✓ Certificado de participação</strong></p>
+                <p><strong>✓ Aulas ao vivo com interação</strong></p>
+                <p><strong>✓ Material de apoio</strong></p>
+            </div>
+
+            <p style="font-size: 0.8em; color: #86868B; margin-top: 16px;">
+                Para mais informações sobre turmas e inscrições, visite o site da AgroAdvance.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle de cards expansíveis
+        function toggleCard(card) {
+            card.classList.toggle('expanded');
+        }
+
+        // Sistema de Tabs
+        function switchTab(event, tabId) {
+            // Remove active de todas as tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Adiciona active na tab clicada
+            event.target.classList.add('active');
+            
+            // Esconde todos os conteúdos
+            const contents = event.target.parentElement.nextElementSibling;
+            const allContents = contents.parentElement.querySelectorAll('.tab-content');
+            allContents.forEach(content => content.classList.remove('active'));
+            
+            // Mostra o conteúdo selecionado
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Calculadora de Nutrientes
+        function calcularNutrientes() {
+            const area = parseFloat(document.getElementById('area').value);
+            const produtividade = parseFloat(document.getElementById('produtividade').value);
+            const estresse = document.getElementById('estresse').value;
+
+            if (!area || !produtividade) {
+                alert('Por favor, preencha todos os campos');
+                return;
+            }
+
+            // Valores base para milho (kg/ha) - valores aproximados
+            let baseN = 120;
+            let baseP = 80;
+            let baseK = 60;
+
+            // Ajuste por produtividade (aumenta 20% a cada 50 sc/ha acima de 100)
+            if (produtividade > 100) {
+                const fator = 1 + ((produtividade - 100) / 50) * 0.2;
+                baseN *= fator;
+                baseP *= fator;
+                baseK *= fator;
+            }
+
+            // Ajuste por nível de estresse
+            let fatorEstresse = 1;
+            if (estresse === 'medio') {
+                fatorEstresse = 1.15; // 15% a mais
+            } else if (estresse === 'alto') {
+                fatorEstresse = 1.3; // 30% a mais
+            }
+
+            const n = Math.round(baseN * fatorEstresse);
+            const p = Math.round(baseP * fatorEstresse);
+            const k = Math.round(baseK * fatorEstresse);
+
+            const producaoTotal = area * produtividade;
+
+            // Exibir resultados
+            document.getElementById('res-area').textContent = area;
+            document.getElementById('res-producao').textContent = producaoTotal.toLocaleString('pt-BR');
+            document.getElementById('res-n').textContent = n;
+            document.getElementById('res-p').textContent = p;
+            document.getElementById('res-k').textContent = k;
+
+            document.getElementById('resultado').classList.add('show');
+        }
+
+        // Modal
+        function openModal() {
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Animação de scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
